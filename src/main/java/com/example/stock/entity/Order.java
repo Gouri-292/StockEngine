@@ -28,7 +28,7 @@ public class Order {
     public Order() {
     }
 
-    public Order(String orderId, String accountId, String symbol, OrderSide side, OrderType type, double price, int remainingQuantity, OrderStatus status) {
+    public Order(String orderId, String accountId, String symbol, OrderSide side, OrderType type, double price, int remainingQuantity) {
         this.orderId = orderId;
         this.accountId = accountId;
         this.symbol = symbol;
@@ -36,7 +36,7 @@ public class Order {
         this.type = type;
         this.price = price;
         this.remainingQuantity = remainingQuantity;
-        this.status = status;
+        this.status = OrderStatus.OPEN;
     }
 
     public String getOrderId() {

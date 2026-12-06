@@ -4,6 +4,6 @@ import com.example.stock.entity.Order;
 
 public interface OrderExecutionStrategy {
 
-    void priceAccepted(Order order, double restingPrice);
+    boolean priceAccepted(Order order, double restingPrice);
     boolean restsInBookIfUnfilled();
 }
