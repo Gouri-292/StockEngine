@@ -16,6 +16,28 @@ public class BrokerageService {
     Map<String, Account> accounts =new HashMap<>();
     Map<String, OrderBook> orderBooks = new HashMap<>();
     List<TradingObserver> observers = new ArrayList<>();
+
+    public void addObserver(TradingObserver observer){
+        observers.add(observer);
+    }
+
+    public void addAccount(Account account){
+        accounts.put(account.getaccountId(),account);
+    }
+
+    public OrderBook bookFor(String symbol){
+        orderBooks.put(symbol,new OrderBook(symbol));
+        return orderBooks.get(symbol);
+    }
+
+    public OrderExecutionStrategy strategyFor(OrderType type){
+        if(type == OrderType.LIMIT){
+            return new LimitOrderStrategy();
+        }
+        else
+            return new MarketOrderExecutionStrategy();
+    }
+
     public void placeOrder(String accountId, String symbol, OrderSide side, OrderType type, double price, int quantity){
 
     }

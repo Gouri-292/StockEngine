@@ -53,4 +53,44 @@ public class OrderBook {
         return Best;
     }
 
+    public OrderBook(){}
+
+    public OrderBook(String symbol) {
+        this.symbol = symbol;
+        this.buyOrders = buyOrders;
+        this.sellOrders = sellOrders;
+    }
+
+    public String getSymbol() {
+        return symbol;
+    }
+
+    public void setSymbol(String symbol) {
+        this.symbol = symbol;
+    }
+
+    public List<Order> getBuyOrders() {
+        return buyOrders;
+    }
+
+    public void setBuyOrders(List<Order> buyOrders) {
+        this.buyOrders = buyOrders;
+    }
+
+    public List<Order> getSellOrders() {
+        return sellOrders;
+    }
+
+    public void setSellOrders(List<Order> sellOrders) {
+        this.sellOrders = sellOrders;
+    }
+
+    @Override
+    public String toString() {
+        return "OrderBook{" +
+                "symbol='" + symbol + '\'' +
+                ", buyOrders=" + buyOrders +
+                ", sellOrders=" + sellOrders +
+                '}';
+    }
 }
