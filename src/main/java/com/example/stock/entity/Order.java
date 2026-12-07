@@ -103,6 +103,8 @@ public class Order {
         this.status = status;
     }
 
+    public void reduceQuantity(int amount) { remainingQuantity -= amount; }          // apply a fill
+
     @Override
     public String toString() {
         return "Order{" +

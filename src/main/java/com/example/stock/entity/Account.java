@@ -24,10 +24,10 @@ public class Account {
     public Account() {
     }
 
-    public Account(String accountId, double cashBalance, Map<String, Integer> map) {
+    public Account(String accountId, double cashBalance) {
         accountId = accountId;
         this.cashBalance = cashBalance;
-        this.map = map;
+        // why not map ?
     }
 
     public Map<String, Integer> getMap() {
@@ -53,6 +53,9 @@ public class Account {
     public void setAccountId(String accountId) {
         accountId = accountId;
     }
+
+    public void adjustCash(double amount) { cashBalance += amount; } //whyyyy?
+    public void adjustShares(String symbol, int amount) { map.merge(symbol, amount, Integer::sum); } //whyyyyy??
 
     @Override
     public String toString() {

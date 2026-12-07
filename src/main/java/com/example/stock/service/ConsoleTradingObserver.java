@@ -5,14 +5,14 @@ import com.example.stock.entity.Trade;
 
 public class ConsoleTradingObserver implements TradingObserver{
     public void onOrderPlaced(Order order) {
-        System.out.println("Order placed: " + order.getOrderId());
+        System.out.println("Order " + order.getOrderId() + " placed: " + order.getSide() + " " + order.getRemainingQuantity() + " " + order.getSymbol());
     }
 
     public void onOrderExecuted(Trade trade) {
-        System.out.println("Order executed: " + trade.getTradeId() + " for order: " + trade.getTradeId());
+        System.out.println("Trade " + trade.getTradeId() + " executed: " + trade.getQuantity() + " shares at " + trade.getPrice());
     }
 
-    public void onOrderRejected(String AccountId, String reason) {
-        System.out.println("Order rejected for account " + AccountId + ": " + reason);
+    public void onOrderRejected(String accountId, String reason) {
+        System.out.println("Order rejected for account " + accountId + ": " + reason);
     }
 }
